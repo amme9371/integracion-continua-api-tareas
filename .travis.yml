@@ -1,0 +1,16 @@
+language: node_js
+node_js:
+  - "24"
+services:
+  - docker
+before_install:
+  - docker compose version
+script:
+  - docker compose build
+  - docker compose up -d
+  - sleep 5
+  - curl -f http://localhost:8000/salud || exit 1
+  - curl -f -X POST http://localhost:8000/tareas -H "Content-Type: application/json" -d "{\"titulo\":\"Prueba Travis CI\"}" || exit 1
+  - curl -f http://localhost:8000/tareas || exit 1
+after_script:
+  - docker compose down -v

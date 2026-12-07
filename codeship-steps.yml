@@ -1,0 +1,3 @@
+- name: validar_api_y_redis
+  service: api
+  command: sh -c "npm run build && npm test"
